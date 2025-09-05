@@ -7,9 +7,7 @@
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "item": "minecraft:bucket"
-    },
+    "minecraft:bucket",
     {
       "fluid": "vegandelight:soymilk_fluid",
       "amount": "1000_millibuckets"

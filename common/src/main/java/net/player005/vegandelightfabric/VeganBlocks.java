@@ -2,6 +2,7 @@ package net.player005.vegandelightfabric;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
@@ -19,7 +20,9 @@ import static net.player005.vegandelightfabric.VeganDelightMod.getPlatform;
 public class VeganBlocks {
 
     public static final Holder<Block> SOYBEAN_CROP =
-        register(() -> new CropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)) {
+        register(() -> new CropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "soybean_crop"))
+        )) {
             @Override
             protected ItemLike getBaseSeedId() {
                 return VeganItems.SOYBEAN.value();
@@ -27,27 +30,36 @@ public class VeganBlocks {
         }, "soybean_crop", false);
 
     public static final Holder<Block> WILD_SOYBEAN = register(
-        () -> new WildCropBlock(MobEffects.DAMAGE_BOOST, 12, BlockBehaviour.Properties.ofFullCopy(Blocks.ALLIUM)),
+        () -> new WildCropBlock(MobEffects.STRENGTH, 12, BlockBehaviour.Properties.ofFullCopy(Blocks.ALLIUM).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "wild_soybean"))
+        )),
         "wild_soybean", true
     );
 
     public static final Holder<Block> POTTED_WILD_SOYBEAN = register(
-        () -> new FlowerPotBlock(WILD_SOYBEAN.value(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM)),
+        () -> new FlowerPotBlock(WILD_SOYBEAN.value(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "potted_wild_soybean")))),
         "potted_wild_soybean", false
     );
 
     public static final Holder<Block> SOYBEAN_BAG = register(
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)),
+        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "soybean_bag"))
+        )),
         "soybean_bag", true
     );
 
     public static final Holder<LiquidBlock> SOYMILK = register(
-        () -> new LiquidBlock(VeganFluids.SOYMILK.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)) { },
+        () -> new LiquidBlock(VeganFluids.SOYMILK.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "soymilk"))
+        )) { },
         "soymilk", false
     );
 
     public static final Holder<LiquidBlock> APPLESAUCE = register(
-        () -> new LiquidBlock(VeganFluids.APPLESAUCE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)) { },
+        () -> new LiquidBlock(VeganFluids.APPLESAUCE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(
+                ResourceKey.create( BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, "applesauce"))
+        )) { },
         "applesauce", false);
 
     public static <T extends Block> Holder<T> register(Supplier<T> block, String name, boolean registerItem) {
@@ -57,7 +69,9 @@ public class VeganBlocks {
         var holder = getPlatform().register(BuiltInRegistries.BLOCK, id, block);
 
         if (registerItem)
-            getPlatform().register(BuiltInRegistries.ITEM, id, () -> new BlockItem(holder.value(), new Item.Properties()));
+            getPlatform().register(BuiltInRegistries.ITEM, id, () -> new BlockItem(holder.value(), new Item.Properties().setId(
+                    ResourceKey.create( BuiltInRegistries.ITEM.key(), id)
+            )));;
 
         return holder;
     }

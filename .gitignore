@@ -3,6 +3,7 @@
 */runs/
 */build/
 */.gradle/
+*/out/
 
 .idea/
 piskel/

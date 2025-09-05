@@ -59,8 +59,8 @@ public class VeganDelightFabric implements ModInitializer {
             flowingRef.set(flowing);
 
             final var still = Registry.register(
-                BuiltInRegistries.FLUID,
-                ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, name),
+                    BuiltInRegistries.FLUID,
+                    ResourceLocation.fromNamespaceAndPath(VeganDelightMod.modID, name),
                 new SimpleFlowableFluid.Still(properties, flowingRef::get, stillRef::get)
             );
             stillRef.set(still);
@@ -86,9 +86,9 @@ public class VeganDelightFabric implements ModInitializer {
         }
 
         @Override
-        public void registerVillagerTrade(VillagerProfession profession, int level,
+        public void registerVillagerTrade(ResourceKey<VillagerProfession> profession, int level,
                                           VillagerTrades.ItemListing itemListing) {
-            TradeOfferHelper.registerVillagerOffers(profession, level, (factories) -> factories.add(itemListing));
+            TradeOfferHelper.registerVillagerOffers(profession, level, factories -> factories.add(itemListing));
         }
     }
 }

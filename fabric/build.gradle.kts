@@ -3,7 +3,7 @@
 import net.fabricmc.loom.task.RemapJarTask
 
 plugins {
-    id("fabric-loom") version "1.10-SNAPSHOT"
+    id("fabric-loom")
 }
 
 repositories {
@@ -48,7 +48,12 @@ dependencies {
 
 loom {
     runs {
-        val vmArgs = arrayOf("-XX:+UseZGC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition", "-Xms500M", "-Xmx2G")
+        // val vmArgs = arrayOf("-XX:+UseZGC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition", "-Xms500M", "-Xmx2G")
+        // removed to work with JBR
+        val vmArgs = arrayOf(
+            "-XX:+UseG1GC",
+            "-Xms1G", "-Xmx2G"
+        )
         named("client") {
             client()
             configName = "Fabric/Client"

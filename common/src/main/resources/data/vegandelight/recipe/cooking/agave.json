@@ -7,15 +7,9 @@
   "experience": 1.0,
   "recipe_book_tab": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:cactus"
-    },
-    {
-      "item": "minecraft:cactus"
-    },
-    {
-      "item": "minecraft:cactus"
-    }
+    "minecraft:cactus",
+    "minecraft:cactus",
+    "minecraft:cactus"
   ],
   "result": {
     "id": "minecraft:honey_bottle",

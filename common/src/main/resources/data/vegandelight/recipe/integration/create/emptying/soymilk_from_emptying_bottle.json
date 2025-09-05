@@ -7,9 +7,7 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "item": "vegandelight:soymilk_bottle"
-    }
+    "vegandelight:soymilk_bottle"
   ],
   "results": [
     {

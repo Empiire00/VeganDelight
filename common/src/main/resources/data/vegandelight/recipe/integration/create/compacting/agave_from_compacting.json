@@ -7,15 +7,9 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    {
-      "item": "minecraft:cactus"
-    },
-    {
-      "item": "minecraft:cactus"
-    },
-    {
-      "item": "minecraft:cactus"
-    }
+    "minecraft:cactus",
+    "minecraft:cactus",
+    "minecraft:cactus"
   ],
   "results": [
     {

@@ -5,10 +5,10 @@ package net.player005.vegandelightfabric;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -63,24 +63,24 @@ public abstract class SimpleFlowableFluid extends FlowingFluid {
     }
 
     @Override
-    protected boolean canConvertToSource(@NotNull Level level) {
+    protected boolean canConvertToSource(@NotNull ServerLevel level) {
         return false;
     }
 
     @Override
-    protected void beforeDestroyingBlock(@NotNull LevelAccessor world, @NotNull BlockPos pos,
+    protected void beforeDestroyingBlock(@NotNull LevelAccessor levelAccessor, @NotNull BlockPos pos,
                                          @NotNull BlockState state) {
-        BlockEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
-        Block.dropResources(state, world, pos, blockEntity);
+        BlockEntity blockEntity = state.hasBlockEntity() ? levelAccessor.getBlockEntity(pos) : null;
+        Block.dropResources(state, levelAccessor, pos, blockEntity);
     }
 
     @Override
-    protected int getSlopeFindDistance(@NotNull LevelReader world) {
+    protected int getSlopeFindDistance(@NotNull LevelReader levelReader) {
         return flowSpeed;
     }
 
     @Override
-    protected int getDropOff(@NotNull LevelReader worldIn) {
+    protected int getDropOff(@NotNull LevelReader levelReader) {
         return levelDecreasePerBlock;
     }
 
@@ -90,13 +90,13 @@ public abstract class SimpleFlowableFluid extends FlowingFluid {
     }
 
     @Override
-    protected boolean canBeReplacedWith(@NotNull FluidState state, @NotNull BlockGetter world, @NotNull BlockPos pos,
+    protected boolean canBeReplacedWith(@NotNull FluidState state, @NotNull BlockGetter level, @NotNull BlockPos pos,
                                         @NotNull Fluid fluid, @NotNull Direction direction) {
         return direction == Direction.DOWN && !isSame(fluid);
     }
 
     @Override
-    public int getTickDelay(@NotNull LevelReader world) {
+    public int getTickDelay(@NotNull LevelReader levelReader) {
         return tickRate;
     }
 

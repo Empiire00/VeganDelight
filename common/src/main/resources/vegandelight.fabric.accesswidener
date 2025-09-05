@@ -3,14 +3,24 @@ accessWidener v2 named
 # IMPORTANT:
 # when adding to this, make sure to also check if access transformers are required for neoforge too
 
-accessible class net/minecraft/world/item/crafting/Ingredient$Value
-accessible class net/minecraft/world/item/crafting/Ingredient$ItemValue
-accessible class net/minecraft/world/item/crafting/Ingredient$TagValue
-accessible method net/minecraft/world/item/crafting/Ingredient$ItemValue <init> (Lnet/minecraft/world/item/ItemStack;)V
-accessible method net/minecraft/world/item/crafting/Ingredient$TagValue <init> (Lnet/minecraft/tags/TagKey;)V
-
+#accessible class net/minecraft/world/item/crafting/Ingredient$Value
+#accessible class net/minecraft/world/item/crafting/Ingredient$ItemValue
+#accessible class net/minecraft/world/item/crafting/Ingredient$TagValue
+#accessible method net/minecraft/world/item/crafting/Ingredient$ItemValue <init> (Lnet/minecraft/world/item/ItemStack;)V
+#accessible method net/minecraft/world/item/crafting/Ingredient$TagValue <init> (Lnet/minecraft/tags/TagKey;)V
+accessible class net/minecraft/world/level/material/FlowingFluid
+accessible class net/minecraft/core/RegistryAccess
 accessible field net/minecraft/world/item/crafting/RecipeManager registries Lnet/minecraft/core/HolderLookup$Provider;
-accessible field net/minecraft/world/item/crafting/Ingredient itemStacks [Lnet/minecraft/world/item/ItemStack;
-accessible field net/minecraft/world/item/crafting/Ingredient stackingIds Lit/unimi/dsi/fastutil/ints/IntList;
-accessible field net/minecraft/world/item/crafting/Ingredient values [Lnet/minecraft/world/item/crafting/Ingredient$Value;
-mutable field net/minecraft/world/item/crafting/Ingredient values [Lnet/minecraft/world/item/crafting/Ingredient$Value;
+#accessible field net/minecraft/world/item/crafting/Ingredient itemStacks [Lnet/minecraft/world/item/ItemStack;
+#accessible field net/minecraft/world/item/crafting/Ingredient stackingIds Lit/unimi/dsi/fastutil/ints/IntList;
+#accessible field net/minecraft/world/item/crafting/Ingredient values [Lnet/minecraft/world/item/crafting/Ingredient$Value;
+accessible field net/minecraft/world/item/crafting/Ingredient values Lnet/minecraft/core/HolderSet;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe pattern Lnet/minecraft/world/item/crafting/ShapedRecipePattern;
+mutable field net/minecraft/world/item/crafting/ShapedRecipe pattern Lnet/minecraft/world/item/crafting/ShapedRecipePattern;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe placementInfo Lnet/minecraft/world/item/crafting/PlacementInfo;
+mutable field net/minecraft/world/item/crafting/ShapedRecipe placementInfo Lnet/minecraft/world/item/crafting/PlacementInfo;
+
+accessible field net/minecraft/world/item/crafting/ShapedRecipePattern ingredients Ljava/util/List;
+mutable field net/minecraft/world/item/crafting/ShapedRecipePattern ingredients Ljava/util/List;
+#mutable field net/minecraft/world/item/crafting/Ingredient values [Lnet/minecraft/world/item/crafting/Ingredient$Value;
+

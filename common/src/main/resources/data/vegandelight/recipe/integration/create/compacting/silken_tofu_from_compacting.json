@@ -23,9 +23,7 @@
       "fluid": "vegandelight:soymilk_fluid",
       "amount": "250_millibuckets"
     },
-    {
-      "item": "minecraft:bowl"
-    }
+    "minecraft:bowl"
   ],
   "results": [
     {

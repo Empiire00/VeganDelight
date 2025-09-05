@@ -31,7 +31,7 @@ public class VeganFluids {
         5
     );
 
-    public static final Supplier<FlowingFluid> SOYMILK = getPlatform().registerFluids("soymilk", SOYMILK_PROPERTIES);
+    public static final Supplier<FlowingFluid> SOYMILK = getPlatform().registerFluids ("soymilk", SOYMILK_PROPERTIES);
 
     public static void initialise() { }
 }

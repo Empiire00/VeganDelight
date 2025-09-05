@@ -6,9 +6,15 @@ import com.google.common.collect.ImmutableMultimap;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.context.ContextKeySet;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.UnknownNullability;
 import org.slf4j.Logger;
@@ -76,7 +82,7 @@ public abstract class RecipeModification {
      * @param recipeHolder The recipe to remove
      */
     public static void removeRecipe(RecipeHolder<?> recipeHolder) {
-        toRemove.add(recipeHolder.id());
+        toRemove.add(recipeHolder.id().location());
     }
 
     /**
@@ -106,9 +112,15 @@ public abstract class RecipeModification {
         var timer = Stopwatch.createStarted();
 
         var byResultBuilder = ImmutableMultimap.<Item, RecipeHolder<?>>builder();
+        var registryAccess = recipeManager.registries;
         for (RecipeHolder<?> recipeHolder : recipeManager.getRecipes()) {
-            var result = recipeHolder.value().getResultItem(getRegistryAccess());
-            byResultBuilder.put(result.getItem(), recipeHolder);
+            var displays = recipeHolder.value().display();
+            var result = resolveResult(recipeHolder, registryAccess);
+            if (!result.isEmpty()) {
+                byResultBuilder.put(result.getItem(), recipeHolder);
+                break;
+            }
+
         }
 
         recipesByResult = byResultBuilder.build();
@@ -124,8 +136,6 @@ public abstract class RecipeModification {
         var modified = 0;
 
         for (RecipeHolder<?> recipeHolder : recipeManager.getRecipes()) {
-            var registryAccess = recipeManager.registries;
-
             // call registered callbacks
             for (Consumer<RecipeHolder<?>> recipeIterationCallback : recipeIterationCallbacks) {
                 recipeIterationCallback.accept(recipeHolder);
@@ -145,9 +155,9 @@ public abstract class RecipeModification {
 
             for (ResourceLocation id : toRemove) {
                 if (recipeHolder.id().equals(id)) {
-                    // remove recipe from both maps stored in RecipeManager
                     recipeManager.getRecipes().remove(recipeHolder); // remove from RecipeManager#byName
-                    recipeManager.getOrderedRecipes().remove(recipeHolder); // remove from RecipeManager#byType
+                    // Remove from byType if needed, update this if API changed
+                    // recipeManager.getOrderedRecipes().remove(recipeHolder); // Remove or update this line
                 }
             }
         }
@@ -197,4 +207,18 @@ public abstract class RecipeModification {
     public static ImmutableCollection<RecipeHolder<?>> getRecipesByResult(Item resultItem) {
         return recipesByResult.get(resultItem);
     }
+
+
+    /** Resolve a representative result stack without crafting real inputs. */
+    private static ItemStack resolveResult(RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        Recipe<?> r = holder.value();
+        var displays = r.display();
+        if (displays == null || displays.isEmpty()) return ItemStack.EMPTY;
+
+        // Minimal context: just the registries
+        var ctx = new ContextMap.Builder().withParameter(SlotDisplayContext.REGISTRIES, registries);
+        RecipeDisplay recipeDisplay = holder.value().display().getFirst();
+        return recipeDisplay.result().resolveForFirstStack(ctx.create(new ContextKeySet.Builder().optional(SlotDisplayContext.REGISTRIES).build()));
+    }
+
 }

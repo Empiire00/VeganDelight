@@ -28,7 +28,9 @@ public class LabelUtils {
         var component = itemStack.getComponents().get(VeganDataComponents.vegan.value());
         if (component != null) return VeganStatus.fromBoolean(component);
 
-        if (itemStack.is(VeganTags.vegan)) return VeganStatus.VEGAN;
+        if (itemStack.is(VeganTags.vegan)) {
+            return VeganStatus.VEGAN;
+        }
         if (itemStack.is(VeganTags.not_vegan)) return VeganStatus.NOT_VEGAN;
 
         return veganFromRecipes.getOrDefault(itemStack.getItem(), VeganStatus.UNKNOWN);
@@ -65,12 +67,12 @@ public class LabelUtils {
     }
 
     private static boolean recipeNotVegan(List<Item> alreadyTraversed, Recipe<?> recipe) {
-        for (var ingredient : recipe.getIngredients()) {
-            for (var itemStack : ingredient.getItems()) {
-                var vegan = isVegan(itemStack);
+        for (var ingredient : recipe.placementInfo().ingredients()) {
+            for (var itemStack : ingredient.values) {
+                var vegan = isVegan(new ItemStack(itemStack));
 
                 if (vegan == VeganStatus.UNKNOWN) {
-                    var unknownItem = itemStack.getItem();
+                    var unknownItem = itemStack.value().asItem();
                     if (!alreadyTraversed.contains(unknownItem))
                         vegan = scanRecipesRecursively(unknownItem, alreadyTraversed);
                 }
@@ -84,8 +86,9 @@ public class LabelUtils {
     }
 
     private static boolean shouldRenderTooltip(ItemStack itemStack) {
-        return itemStack.has(VeganDataComponents.vegan.value()) && !itemStack.is(VeganTags.vegan) &&
-            itemStack.getComponents().has(VeganDataComponents.containsSubstitutes.value());
+        return isVegan(itemStack) == VeganStatus.VEGAN;
+//        return itemStack.has(VeganDataComponents.vegan.value())  && !itemStack.is(VeganTags.vegan) &&
+//            itemStack.getComponents().has(VeganDataComponents.containsSubstitutes.value()) || isVegan(itemStack) == VeganStatus.VEGAN;
     }
 
     public static void addTooltipLines(ItemStack itemStack, List<Component> tooltip) {
@@ -129,28 +132,35 @@ public class LabelUtils {
 
     @ApiStatus.Internal
     public static void modifyRecipeResult(Recipe<?> recipe, ItemStack result) {
-        for (Ingredient ingredient : recipe.getIngredients()) {
-            for (ItemStack item : ingredient.getItems()) {
-                if (isVegan(item) == VeganStatus.NOT_VEGAN) {
+        boolean veganOrAlternative = true;
+        for (Ingredient ingredient : recipe.placementInfo().ingredients()) {
+            for (var item : ingredient.values) {
+                if (isVegan(new ItemStack(item.value())) == VeganStatus.NOT_VEGAN) {
                     result.applyComponents(VeganDataComponents.setIsNotVegan.get());
-                    return;
+                    veganOrAlternative = false;
                 }
+                if (item.is(VeganTags.vegan_alternative)) {
+                    result.applyComponents(VeganDataComponents.setContainsSubstitutes.get());
+                }
+                // else it is vegan or unknown, do nothing
             }
         }
-        result.applyComponents(VeganDataComponents.setIsVegan.get());
+        if (veganOrAlternative) result.applyComponents(VeganDataComponents.setIsVegan.get());
     }
 
     @ApiStatus.Internal
     public static void modifyRecipeResult(RecipeInput recipeInput, ItemStack result) {
+        boolean allVeganOrAlternative = true;
         for (var i = 0; i < recipeInput.size(); i++) {
             var item = recipeInput.getItem(i);
             if (isVegan(item) == VeganStatus.NOT_VEGAN) {
                 result.applyComponents(VeganDataComponents.setIsNotVegan.get());
+                allVeganOrAlternative = false;
             }
             if (item.is(VeganTags.vegan_alternative)) {
                 result.applyComponents(VeganDataComponents.setContainsSubstitutes.get());
             }
         }
-        result.applyComponents(VeganDataComponents.setIsVegan.get());
+        if (allVeganOrAlternative) result.applyComponents(VeganDataComponents.setIsVegan.get());
     }
 }

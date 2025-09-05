@@ -1,7 +1,7 @@
 plugins {
     id("java")
     id("idea")
-    id("fabric-loom") version "1.10-SNAPSHOT" apply false
+    id("fabric-loom") apply false
 }
 
 subprojects {

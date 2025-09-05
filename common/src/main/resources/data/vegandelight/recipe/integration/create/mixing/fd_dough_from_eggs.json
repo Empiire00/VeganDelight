@@ -11,15 +11,9 @@
       "fluidTag": "c:egg",
       "amount": "1000_millibuckets"
     },
-    {
-      "tag": "c:flour/wheat"
-    },
-    {
-      "tag": "c:flour/wheat"
-    },
-    {
-      "tag": "c:flour/wheat"
-    }
+    "#c:flour/wheat",
+    "#c:flour/wheat",
+    "#c:flour/wheat"
   ],
   "results": [
     {

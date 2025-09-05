@@ -22,21 +22,11 @@
       "fluidTag": "c:egg",
       "amount": "250_millibuckets"
     },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "neoforge:flour/wheat"
-    },
-    {
-      "tag": "neoforge:flour/wheat"
-    },
-    {
-      "tag": "neoforge:flour/wheat"
-    },
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "#neoforge:flour/wheat",
+    "#neoforge:flour/wheat",
+    "#neoforge:flour/wheat",
     {
       "fluidTag": "c:milk",
       "amount": "1000_millibuckets"
